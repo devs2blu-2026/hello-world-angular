@@ -16,3 +16,12 @@
 
   <button>Cadastrar aluno</button>
 </form>
+
+@if (service.alunosDetails.hasValue()) {
+  @for (aluno of service.alunosDetails.value(); track aluno.id) {
+    <div style="display: flex">
+      <p>{{ aluno.nome }}</p>
+      <p>{{ aluno.media }}</p>
+    </div>
+  }
+}

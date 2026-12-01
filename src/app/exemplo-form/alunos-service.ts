@@ -1,6 +1,7 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, httpResource } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { AlunoRequest } from './aluno-request';
+import { AlunoResponse } from './aluno-response';
 
 @Service()
 export class AlunosService {
@@ -12,5 +13,10 @@ export class AlunosService {
     cadastrarAluno(aluno: AlunoRequest) {
         return this.httpClient.post(this.urlApi, aluno);
     }
+
+    readonly alunosDetails = httpResource<AlunoResponse[]>(
+        () => this.urlApi,
+        { defaultValue: [] }
+    )
 
 }
